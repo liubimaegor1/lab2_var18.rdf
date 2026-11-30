@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="https://example.org/history#"
+     xml:base="https://example.org/history"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:hist="https://example.org/history#">
+    <owl:Ontology rdf:about="https://example.org/history"/>
+
+    <!-- Объектные свойства -->
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#relatedTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/history#HistoricalObject"/>
+        <rdfs:range rdf:resource="https://example.org/history#HistoricalObject"/>
+        <rdfs:comment xml:lang="ru">Связан с</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#participatedIn">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/history#relatedTo"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Person"/>
+        <rdfs:range rdf:resource="https://example.org/history#Event"/>
+        <rdfs:comment xml:lang="ru">Участвовал в</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#hasParticipant">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/history#relatedTo"/>
+        <owl:inverseOf rdf:resource="https://example.org/history#participatedIn"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Event"/>
+        <rdfs:range rdf:resource="https://example.org/history#Person"/>
+        <rdfs:comment xml:lang="ru">Имеет участника</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#tookPlaceIn">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/history#relatedTo"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Event"/>
+        <rdfs:range rdf:resource="https://example.org/history#Country"/>
+        <rdfs:comment xml:lang="ru">Произошло в стране</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#belongsToEra">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/history#relatedTo"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Event"/>
+        <rdfs:range rdf:resource="https://example.org/history#Era"/>
+        <rdfs:comment xml:lang="ru">Относится к эпохе</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="https://example.org/history#citizenOf">
+        <rdfs:subPropertyOf rdf:resource="https://example.org/history#relatedTo"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Person"/>
+        <rdfs:range rdf:resource="https://example.org/history#Country"/>
+        <rdfs:comment xml:lang="ru">Подданный или гражданин</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- Свойства данных -->
+
+    <owl:DatatypeProperty rdf:about="https://example.org/history#title">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/history#HistoricalObject"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="ru">Название</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/history#eventYear">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Event"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="ru">Год события</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="https://example.org/history#birthYear">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://example.org/history#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="ru">Год рождения</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- Классы -->
+
+    <owl:Class rdf:about="https://example.org/history#HistoricalObject">
+        <rdfs:label xml:lang="ru">Исторический объект</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/history#Event">
+        <rdfs:subClassOf rdf:resource="https://example.org/history#HistoricalObject"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Person"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Country"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Era"/>
+        <rdfs:label xml:lang="ru">Событие</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/history#Person">
+        <rdfs:subClassOf rdf:resource="https://example.org/history#HistoricalObject"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Country"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Era"/>
+        <rdfs:label xml:lang="ru">Личность</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/history#Country">
+        <rdfs:subClassOf rdf:resource="https://example.org/history#HistoricalObject"/>
+        <owl:disjointWith rdf:resource="https://example.org/history#Era"/>
+        <rdfs:label xml:lang="ru">Страна</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="https://example.org/history#Era">
+        <rdfs:subClassOf rdf:resource="https://example.org/history#HistoricalObject"/>
+        <rdfs:label xml:lang="ru">Эпоха</rdfs:label>
+    </owl:Class>
+
+    <!-- Индивиды: эпохи -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#MiddleAges">
+        <rdf:type rdf:resource="https://example.org/history#Era"/>
+        <hist:title>Средневековье</hist:title>
+        <rdfs:label xml:lang="ru">Средневековье</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#ModernAge">
+        <rdf:type rdf:resource="https://example.org/history#Era"/>
+        <hist:title>Новое время</hist:title>
+        <rdfs:label xml:lang="ru">Новое время</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#ContemporaryAge">
+        <rdf:type rdf:resource="https://example.org/history#Era"/>
+        <hist:title>Новейшее время</hist:title>
+        <rdfs:label xml:lang="ru">Новейшее время</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- Индивиды: страны -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#KievanRus">
+        <rdf:type rdf:resource="https://example.org/history#Country"/>
+        <hist:title>Древняя Русь</hist:title>
+        <rdfs:label xml:lang="ru">Древняя Русь</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#RussianEmpire">
+        <rdf:type rdf:resource="https://example.org/history#Country"/>
+        <hist:title>Российская империя</hist:title>
+        <rdfs:label xml:lang="ru">Российская империя</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#FrenchEmpire">
+        <rdf:type rdf:resource="https://example.org/history#Country"/>
+        <hist:title>Французская империя</hist:title>
+        <rdfs:label xml:lang="ru">Французская империя</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#USSR">
+        <rdf:type rdf:resource="https://example.org/history#Country"/>
+        <hist:title>СССР</hist:title>
+        <rdfs:label xml:lang="ru">СССР</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- Индивиды: события -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#BaptismOfRus">
+        <rdf:type rdf:resource="https://example.org/history#Event"/>
+        <hist:tookPlaceIn rdf:resource="https://example.org/history#KievanRus"/>
+        <hist:belongsToEra rdf:resource="https://example.org/history#MiddleAges"/>
+        <hist:title>Крещение Руси</hist:title>
+        <hist:eventYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">988</hist:eventYear>
+        <rdfs:label xml:lang="ru">Крещение Руси</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#BattleOfBorodino">
+        <rdf:type rdf:resource="https://example.org/history#Event"/>
+        <hist:tookPlaceIn rdf:resource="https://example.org/history#RussianEmpire"/>
+        <hist:belongsToEra rdf:resource="https://example.org/history#ModernAge"/>
+        <hist:hasParticipant rdf:resource="https://example.org/history#Kutuzov"/>
+        <hist:hasParticipant rdf:resource="https://example.org/history#Napoleon"/>
+        <hist:title>Бородинское сражение</hist:title>
+        <hist:eventYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1812</hist:eventYear>
+        <rdfs:label xml:lang="ru">Бородинское сражение</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#FirstSpaceFlight">
+        <rdf:type rdf:resource="https://example.org/history#Event"/>
+        <hist:tookPlaceIn rdf:resource="https://example.org/history#USSR"/>
+        <hist:belongsToEra rdf:resource="https://example.org/history#ContemporaryAge"/>
+        <hist:title>Первый полёт человека в космос</hist:title>
+        <hist:eventYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1961</hist:eventYear>
+        <rdfs:label xml:lang="ru">Первый полёт человека в космос</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- Индивиды: личности -->
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#Vladimir">
+        <rdf:type rdf:resource="https://example.org/history#Person"/>
+        <hist:citizenOf rdf:resource="https://example.org/history#KievanRus"/>
+        <hist:participatedIn rdf:resource="https://example.org/history#BaptismOfRus"/>
+        <hist:title>Владимир Святославич</hist:title>
+        <rdfs:label xml:lang="ru">Владимир Святославич</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#Kutuzov">
+        <rdf:type rdf:resource="https://example.org/history#Person"/>
+        <hist:citizenOf rdf:resource="https://example.org/history#RussianEmpire"/>
+        <hist:title>Михаил Кутузов</hist:title>
+        <hist:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1745</hist:birthYear>
+        <rdfs:label xml:lang="ru">Михаил Кутузов</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#Napoleon">
+        <rdf:type rdf:resource="https://example.org/history#Person"/>
+        <hist:citizenOf rdf:resource="https://example.org/history#FrenchEmpire"/>
+        <hist:title>Наполеон Бонапарт</hist:title>
+        <hist:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1769</hist:birthYear>
+        <rdfs:label xml:lang="ru">Наполеон Бонапарт</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="https://example.org/history#Gagarin">
+        <rdf:type rdf:resource="https://example.org/history#Person"/>
+        <hist:citizenOf rdf:resource="https://example.org/history#USSR"/>
+        <hist:participatedIn rdf:resource="https://example.org/history#FirstSpaceFlight"/>
+        <hist:title>Юрий Гагарин</hist:title>
+        <hist:birthYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1934</hist:birthYear>
+        <rdfs:label xml:lang="ru">Юрий Гагарин</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
