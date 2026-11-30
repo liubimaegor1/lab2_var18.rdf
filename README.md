@@ -1,1 +1,0 @@
-# lab2_var18.rdf
